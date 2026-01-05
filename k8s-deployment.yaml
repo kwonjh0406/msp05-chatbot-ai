@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-ai
+  namespace: chatbot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-ai
+  template:
+    metadata:
+      labels:
+        app: chatbot-ai
+    spec:
+      containers:
+      - name: chatbot-ai
+        image: kwonjh0406/chatbot-ai:IMAGE_TAG
+        ports:
+        - containerPort: 8000
